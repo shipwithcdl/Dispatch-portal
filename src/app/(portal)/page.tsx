@@ -93,7 +93,7 @@ export default async function Schedule({ searchParams }: { searchParams: Promise
                               <div className="muted" style={{ fontSize: 11, fontWeight: 700 }}>DROP OFF</div>
                               {drops.length ? drops.map((l) => <div key={l.id}>{l.dropCity}, {l.dropState}</div>) : <div className="muted">—</div>}
                               <div className="muted" style={{ fontSize: 11, fontWeight: 700, marginTop: 8 }}>PICK UP</div>
-                              {pus.length ? pus.map((l) => <div key={l.id}>{l.puCity}, {l.puState} <b>{fmt(l.rate)}</b></div>) : <div className="muted">—</div>}
+                              {pus.length ? pus.map((l) => <div key={l.id}>{admin ? <Link href={`/loads/${l.id}`} style={{ color: "inherit" }}>{l.puCity}, {l.puState}</Link> : <>{l.puCity}, {l.puState}</>} <b>{fmt(l.rate)}</b>{l.loadNumber ? <div className="muted" style={{ fontSize: 11 }}>#{l.loadNumber}</div> : null}</div>) : <div className="muted">—</div>}
                             </td>
                           );
                         })}

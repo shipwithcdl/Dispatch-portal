@@ -1,5 +1,5 @@
 {
-  "id": "67716deb-85b7-4614-a2b6-f4948c3cdfc1",
+  "id": "24fab339-1472-4483-b930-ce7bbd9ef1a3",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -1133,6 +1133,12 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "storage_key": {
+          "name": "storage_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
         },
         "downloaded_at": {
           "name": "downloaded_at",

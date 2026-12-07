@@ -148,6 +148,7 @@ CREATE TABLE "rts_reports" (
 	"invoice_count" integer,
 	"amount" integer,
 	"file_name" text NOT NULL,
+	"storage_key" text,
 	"downloaded_at" timestamp with time zone,
 	"emailed_at" timestamp with time zone
 );

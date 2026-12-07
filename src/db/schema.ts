@@ -143,6 +143,7 @@ export const rtsReports = pgTable("rts_reports", {
   invoiceCount: integer("invoice_count"),
   amount: integer("amount"),
   fileName: text("file_name").notNull(),
+  storageKey: text("storage_key"),
   downloadedAt: timestamp("downloaded_at", { withTimezone: true }),
   emailedAt: timestamp("emailed_at", { withTimezone: true }),
 }, (t) => [uniqueIndex("rts_report_unique").on(t.companyId, t.purchaseDate, t.seq)]);

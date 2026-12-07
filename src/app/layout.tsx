@@ -8,7 +8,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Dispatch Portal",
-  description: "Colibri Trans Inc and Partnerbc LLC: loads, paystubs, RTS invoices",
+  description: "Loads, paystubs and RTS invoices",
   robots: { index: false, follow: false },
 };
 

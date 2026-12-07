@@ -24,3 +24,10 @@ export function canSeeCompany(u: SessionUser, companyId: string): boolean {
 export function visibleCompanies<T extends { id: string }>(u: SessionUser, all: T[]): T[] {
   return all.filter((c) => canSeeCompany(u, c.id));
 }
+
+/** For admin-only pages: viewers are sent back to the schedule. */
+export async function adminPage(): Promise<SessionUser> {
+  const u = await requireUser();
+  if (u.role !== "admin") redirect("/");
+  return u;
+}
