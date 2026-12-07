@@ -71,3 +71,11 @@ describe("paystub", () => {
     expect(() => computePaystub({ driver: { ...colibri, isOwner: true }, week: weekInfo("2026-12-09"), loads: [] })).toThrow();
   });
 });
+
+import { rtsReportFileName } from "../src/lib/rts";
+describe("rts report names", () => {
+  it("matches Denis's naming", () => {
+    expect(rtsReportFileName("2026-11-03", 0)).toBe("RTS 11-3.pdf");
+    expect(rtsReportFileName("2026-11-25", 2)).toBe("RTS 11-25(2).pdf");
+  });
+});

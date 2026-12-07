@@ -69,3 +69,13 @@ export async function removeUser(id: number) {
   await db.insert(schema.activity).values({ userId: u.id, action: "user.remove", detail: { email: t.email } });
   revalidatePath("/users");
 }
+
+export async function scanNow(): Promise<string> {
+  const u = await requireAdmin();
+  const { scanAll } = await import("@/lib/mail-scan");
+  const r = await scanAll();
+  await db.insert(schema.activity).values({ userId: u.id, action: "mail.scan.manual", detail: r });
+  revalidatePath("/mailboxes");
+  revalidatePath("/");
+  return r.map((x) => `${x.mailbox}: ${x.loadsAdded} new loads, ${x.bolsMatched} BOLs${x.errors.length ? ` (${x.errors[0]})` : ""}`).join("\n");
+}

@@ -2,10 +2,10 @@ import "server-only";
 import nodemailer from "nodemailer";
 
 // Sends from the company mailboxes over Gmail SMTP with an app password.
-// Env per sender, e.g. for safety@colibritransinc.com:
-//   SMTP_PASS__SAFETY_COLIBRITRANSINC_COM=<16-character Google app password>
-function envKey(address: string) {
-  return "SMTP_PASS__" + address.toUpperCase().replace(/[^A-Z0-9]/g, "_");
+// Env per mailbox (same password is used to read mail), e.g. for safety@colibritransinc.com:
+//   MAIL_APP_PASSWORD__SAFETY_COLIBRITRANSINC_COM=<16-character Google app password>
+export function envKey(address: string) {
+  return "MAIL_APP_PASSWORD__" + address.toUpperCase().replace(/[^A-Z0-9]/g, "_");
 }
 
 export function senderConfigured(from: string): boolean {

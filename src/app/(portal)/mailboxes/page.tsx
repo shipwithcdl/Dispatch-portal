@@ -3,6 +3,7 @@ import { db, schema } from "@/db";
 import { adminPage } from "@/lib/auth/access";
 import { DRIVE_ROOT } from "@/lib/data";
 import { senderConfigured } from "@/lib/mailer";
+import ScanButton from "./scan-button";
 
 export default async function Mailboxes() {
   await adminPage();
@@ -14,6 +15,7 @@ export default async function Mailboxes() {
   return (
     <main className="wrap">
       <h2 style={{ fontSize: 28 }}>Mailboxes &amp; folders</h2>
+      <ScanButton />
       <div className="card" style={{ overflowX: "auto" }}>
         <table className="t">
           <thead><tr><th>Mailbox</th><th>Provider</th><th>Used for</th><th>Reading</th><th>Sending</th><th>Last scan</th></tr></thead>

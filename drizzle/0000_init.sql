@@ -109,6 +109,15 @@ CREATE TABLE "loads" (
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "mail_seen" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"mailbox" text NOT NULL,
+	"message_id" text NOT NULL,
+	"attachment" text DEFAULT '' NOT NULL,
+	"result" text,
+	"at" timestamp with time zone DEFAULT now() NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "mailboxes" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"address" text NOT NULL,
@@ -181,5 +190,6 @@ CREATE UNIQUE INDEX "fuel_driver_week" ON "fuel" USING btree ("driver_id","week_
 CREATE UNIQUE INDEX "ins_driver_month" ON "insurance" USING btree ("driver_id","month");--> statement-breakpoint
 CREATE UNIQUE INDEX "invoice_company_number" ON "invoices" USING btree ("company_id","invoice_number");--> statement-breakpoint
 CREATE UNIQUE INDEX "loads_driver_number" ON "loads" USING btree ("driver_id","load_number");--> statement-breakpoint
+CREATE UNIQUE INDEX "mail_seen_unique" ON "mail_seen" USING btree ("mailbox","message_id","attachment");--> statement-breakpoint
 CREATE UNIQUE INDEX "paystub_driver_week" ON "paystubs" USING btree ("driver_id","week_start");--> statement-breakpoint
 CREATE UNIQUE INDEX "rts_report_unique" ON "rts_reports" USING btree ("company_id","purchase_date","seq");

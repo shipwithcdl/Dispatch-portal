@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dispatch Portal
 
-## Getting Started
+Private web portal for **Colibri Trans Inc** and **Partnerbc LLC**: weekly load schedule, driver paystubs
+(review, change, email), RTS invoice tracking, RTS purchase reports, and saving paperwork to the flash drive.
 
-First, run the development server:
+## Who can do what
+- **Denis (admin):** both companies, edits everything, generates and emails paystubs.
+- **Viewers:** Partnerbc LLC only, view only (schedule, driver info, paystubs already generated, RTS invoices).
+  Enforced on the server for every page and action.
 
+## Pay rules (see `src/lib/paystub.ts`, tested in `tests/`)
+- Week = Monday-Sunday by **pickup date**; a week belongs to the month of its Sunday.
+- Company 10% on gross. Additions: detention, layover, manual additions.
+- Colibri, first week of month: ELD Monthly $25, ELD Assist (from Sharp ELD invoice), Prepass $17.65.
+- Last week of month: insurance (entered by Denis per driver); Gaifulin DAT load board $65.
+- Gaifulin: weekly fuel from Aleksandr Erobkin's email. Owners (Ninartovich, Erobkin) get no paystub.
+
+## Run locally
 ```bash
+npm install
+cp .env.example .env.local   # fill SESSION_SECRET at least
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a-long-password' npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Local development uses an embedded database in `.data/` (no server needed).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Hosting (to be decided)
+Needs: Node.js host, PostgreSQL (`DATABASE_URL`), private file storage (swap `src/lib/storage.ts`),
+and a scheduler calling `GET /api/cron/scan` with `Authorization: Bearer $CRON_SECRET` at 9:00 AM ET on weekdays.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pieces
+- `src/app/(portal)` pages, `src/app/actions` server actions (all changes go through `requireAdmin`)
+- `src/lib/mail-scan.ts` reads Gmail labels over IMAP (read-only), `src/lib/ratecon.ts` reads rate cons/BOLs with Claude
+- `helper/` the laptop program that saves files to `D:\Safety and Compliance` (never deletes)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Not built yet
+- Reading dispatchpartner@outlook.com (Outlook categories, needs Microsoft sign-in)
+- Fuel file and Sharp ELD invoice reading (need sample emails)
+- RTS automation (prepare invoice in RTS, check Purchase History, download purchase reports)

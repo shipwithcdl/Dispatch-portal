@@ -176,3 +176,13 @@ export const activity = pgTable("activity", {
   action: text("action").notNull(),
   detail: jsonb("detail"),
 });
+
+/** Emails/attachments already processed by the scan, so nothing is read twice. */
+export const mailSeen = pgTable("mail_seen", {
+  id: serial("id").primaryKey(),
+  mailbox: text("mailbox").notNull(),
+  messageId: text("message_id").notNull(),
+  attachment: text("attachment").notNull().default(""),
+  result: text("result"),
+  at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("mail_seen_unique").on(t.mailbox, t.messageId, t.attachment)]);
