@@ -29,7 +29,7 @@ export async function POST(req: Request) {
   const rows = await db.insert(schema.loads).values(v).onConflictDoUpdate({
     target: [schema.loads.driverId, schema.loads.loadNumber],
     set: v.bolFile ? { bolFile: v.bolFile } : { loadNumber: v.loadNumber },
-  }).returning({ id: schema.loads.id });
+  }).returning();
   await db.insert(schema.activity).values({ action: "import.load", detail: { driverId: b.driverId, loadNumber: b.loadNumber } });
   return Response.json({ ok: true, id: rows[0]?.id });
 }
