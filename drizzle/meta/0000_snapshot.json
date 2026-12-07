@@ -1,5 +1,5 @@
 {
-  "id": "17f1841c-fb49-4362-b530-ace7380589ca",
+  "id": "e337d23f-4bba-4922-bb83-686d4bfd2037",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -792,6 +792,12 @@
         },
         "bol_file": {
           "name": "bol_file",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bol_rts_key": {
+          "name": "bol_rts_key",
           "type": "text",
           "primaryKey": false,
           "notNull": false

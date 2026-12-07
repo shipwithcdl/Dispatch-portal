@@ -26,11 +26,13 @@ Local development uses an embedded database in `.data/` (no server needed).
 
 ## Hosting (to be decided)
 Needs: Node.js host, PostgreSQL (`DATABASE_URL`), private file storage (swap `src/lib/storage.ts`),
+Ghostscript (`gs`) installed for BOL compression,
 and a scheduler calling `GET /api/cron/scan` with `Authorization: Bearer $CRON_SECRET` at 9:00 AM ET on weekdays.
 
 ## Pieces
 - `src/app/(portal)` pages, `src/app/actions` server actions (all changes go through `requireAdmin`)
 - `src/lib/mail-scan.ts` reads Gmail labels over IMAP (read-only), `src/lib/ratecon.ts` reads rate cons/BOLs with Claude
+- `src/lib/compress-pdf.ts` shrinks BOLs under RTS's 20 MB limit (original kept on the flash drive; `scripts/compress-bol.ts` for one file)
 - `helper/` the laptop program that saves files to `D:\Safety and Compliance` (never deletes)
 
 ## Not built yet

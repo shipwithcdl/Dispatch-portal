@@ -73,6 +73,8 @@ export const loads = pgTable("loads", {
   layover: integer("layover"),
   rateConFile: text("rate_con_file"),
   bolFile: text("bol_file"),
+  /** BOL copy for RTS upload, compressed under 20 MB when needed (storage key) */
+  bolRtsKey: text("bol_rts_key"),
   sourceMailbox: text("source_mailbox"),
   sourceMessageId: text("source_message_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

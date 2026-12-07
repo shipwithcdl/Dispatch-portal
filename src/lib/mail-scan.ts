@@ -6,6 +6,7 @@ import { db, schema } from "@/db";
 import { envKey } from "./mailer";
 import { readRateCon, RateCon } from "./ratecon";
 import { putFile } from "./storage";
+import { compressPdfForRts } from "./compress-pdf";
 import { toCents } from "./money";
 import { DRIVE_ROOT } from "./data";
 import { monthYearFolder, addDays } from "./weeks";
@@ -64,8 +65,10 @@ async function saveBol(c: Company[], drivers: Driver[], rc: RateCon, pdf: Uint8A
     const base = rateFileBase(d, { puDate: l.puDate, puState: l.puState, dropState: l.dropState, loadNumber: l.loadNumber });
     const target = `${ratesFolder(co, d, l.puDate)}\\${base} BOL.pdf`;
     const key = `bols/${d.id}/${base}-${Date.now()}.pdf`;
-    await putFile(key, pdf);
-    await db.update(schema.loads).set({ bolFile: target }).where(eq(schema.loads.id, l.id));
+    await putFile(key, pdf); // original goes to the flash drive
+    const rts = await compressPdfForRts(pdf); // RTS copy, under 20 MB
+    const rtsKey = rts.compressed ? await putFile(`bols/${d.id}/${base}-rts-${Date.now()}.pdf`, rts.data) : key;
+    await db.update(schema.loads).set({ bolFile: target, bolRtsKey: rtsKey }).where(eq(schema.loads.id, l.id));
     await db.insert(schema.fileQueue).values({ targetPath: target, storageKey: key });
     return "bol matched";
   }

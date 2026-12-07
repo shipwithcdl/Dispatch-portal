@@ -104,6 +104,7 @@ CREATE TABLE "loads" (
 	"layover" integer,
 	"rate_con_file" text,
 	"bol_file" text,
+	"bol_rts_key" text,
 	"source_mailbox" text,
 	"source_message_id" text,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL
